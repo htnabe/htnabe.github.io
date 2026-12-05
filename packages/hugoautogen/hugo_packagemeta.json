@@ -1,5 +1,5 @@
 {
-  "sum": "147a3d829cf8d0ed",
+  "sum": "43f14af722fb6d27",
   "dependencySources": {
     "dependencies": {
       "@algolia/client-search": "github.com/htnabe/HikaeMe/v2",
