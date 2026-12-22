@@ -83,6 +83,18 @@ The existing PR `npm audit` workflow checks dependency vulnerabilities separatel
   and secrets `ALGOLIA_APP_ID`, `ALGOLIA_ADMIN_API_KEY`, and `ALGOLIA_INDEX_NAME`.
   See [Multilingual Algolia Setup](multilingual-algolia-setup.md) for details.
 
+## GitHub Actions Dependencies
+
+Install the official extension with `gh extension install github/gh-actions-lock`.
+When adding a workflow or changing its `uses:` dependencies, run `gh actions-lock`
+and include the generated [lockfile](../.github/workflows/actions.lock) in the
+same change. Do not edit the lockfile by hand. Run `gh actions-lock --verify`
+locally; CI also verifies it on pull requests and pushes to `main`.
+
+Dependabot checks npm and GitHub Actions versions weekly against the default
+branch. Its Action version update PRs also regenerate the affected lockfile
+entries for workflows that are already locked.
+
 ## Bluesky Automation
 
 - Auto-post setup guide: `docs/bluesky-auto-post.md`.
