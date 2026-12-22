@@ -6,7 +6,21 @@ enableRobotsTXT: true
 timeZone: "Asia/Tokyo"
 
 build:
-  writeStats: true
+  buildStats:
+    enable: true
+  cacheBusters:
+    - source: 'assets/notwatching/hugo_stats\.json'
+      target: css
+
+security:
+  exec:
+    allow:
+      - "^(dart-)?sass$"
+      - "^go$"
+      - "^git$"
+      - "^node$"
+      - "^npx$"
+      - "^tailwindcss$"
 
 defaultContentLanguage: "ja"
 defaultContentLanguageInSubdir: false

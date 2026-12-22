@@ -29,7 +29,7 @@
     "linkcheck:md:changed": "git diff --name-only --diff-filter=ACMRT origin/main...HEAD -- 'content/**/*.md' | tr '\\n' '\\0' | xargs -0 -r lychee --cache --no-progress --max-concurrency 32 --timeout 10 --base-url https://htnabe.github.io/ --accept 200..=299,403,429 --accept-timeouts --exclude '^file://'",
     "linkcheck:md:staged": "git diff --name-only --cached --diff-filter=ACMRT -- 'content/**/*.md' | tr '\\n' '\\0' | xargs -0 -r lychee --cache --no-progress --max-concurrency 32 --timeout 10 --base-url https://htnabe.github.io/ --accept 200..=299,403,429 --accept-timeouts --exclude '^file://'",
     "update": "ncu -u && npm i",
-    "update:theme": "hugo mod tidy && hugo mod get -u github.com/htnabe/HikaeMe/v2 && hugo mod npm pack && npm install",
+    "update:theme": "hugo mod get -u github.com/htnabe/HikaeMe/v3 && hugo mod tidy && hugo mod npm pack && npm install",
     "format": "prettier --write .",
     "prepare": "husky"
   },
@@ -49,5 +49,34 @@
     "@htnabe/prettier-plugin-go-template": "^0.0.6",
     "algolia-uploader": "^0.0.20",
     "vitest": "^5.1.2"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "tabWidth": 2,
+    "useTabs": false,
+    "semi": true,
+    "quoteProps": "as-needed",
+    "jsxSingleQuote": false,
+    "trailingComma": "es5",
+    "bracketSpacing": true,
+    "bracketSameLine": false,
+    "arrowParens": "always",
+    "proseWrap": "preserve",
+    "htmlWhitespaceSensitivity": "css",
+    "embeddedLanguageFormatting": "auto",
+    "plugins": [
+      "@htnabe/prettier-plugin-go-template"
+    ],
+    "goTemplateBracketSpacing": true,
+    "overrides": [
+      {
+        "files": [
+          "*.html"
+        ],
+        "options": {
+          "parser": "go-template"
+        }
+      }
+    ]
   }
 }

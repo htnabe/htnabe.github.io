@@ -1,17 +1,24 @@
-.card-body {
-  figure {
-    img {
-      display: block;
-      /* 画像をブロックレベル要素に変更 */
-      margin-left: auto;
-      margin-right: auto;
-      /* または短縮形: margin: 0 auto; */
-    }
-  }
+.article-content figure img {
+  display: block;
+  margin-inline: auto;
 }
 
-.amazon-product-image {
-  max-height: 100px;
+html:has(#MathJax-script) .card-wrapper > div > img {
+  object-fit: contain;
+}
+
+[data-theme="dark"]:has(#MathJax-script) .card-wrapper > div > img,
+[data-theme="dark"]:has(#MathJax-script) .article-content figure img {
+  background-color: white;
+}
+
+.article-content table:not(pre table, .highlight table) {
+  overflow-wrap: normal;
+
+  th,
+  td {
+    min-inline-size: 4.5rem;
+  }
 }
 
 // Override default font settings
@@ -55,10 +62,10 @@ body {
 .career-timeline__list::before {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--bs-primary) 10%, transparent),
-    color-mix(in srgb, var(--bs-primary) 38%, var(--bs-border-color)) 22%,
-    color-mix(in srgb, var(--bs-primary) 38%, var(--bs-border-color)) 78%,
-    color-mix(in srgb, var(--bs-primary) 10%, transparent)
+    color-mix(in srgb, var(--site-accent) 10%, transparent),
+    color-mix(in srgb, var(--site-accent) 38%, var(--site-line)) 22%,
+    color-mix(in srgb, var(--site-accent) 38%, var(--site-line)) 78%,
+    color-mix(in srgb, var(--site-accent) 10%, transparent)
   );
   content: "";
   left: var(--career-rail-left);
@@ -75,8 +82,8 @@ body {
 }
 
 .career-timeline__year-block::before {
-  background: var(--bs-body-bg);
-  border: 2px solid color-mix(in srgb, var(--bs-primary) 72%, var(--bs-border-color));
+  background: var(--site-surface);
+  border: 2px solid color-mix(in srgb, var(--site-accent) 72%, var(--site-line));
   border-radius: 50%;
   content: "";
   height: var(--career-node-size);
@@ -88,10 +95,10 @@ body {
 }
 
 .career-card {
-  background: var(--bs-body-bg);
-  border: 1px solid color-mix(in srgb, var(--bs-border-color) 92%, transparent);
+  background: var(--site-surface);
+  border: 1px solid color-mix(in srgb, var(--site-line) 92%, transparent);
   border-radius: 1rem;
-  box-shadow: 0 2px 8px rgba(var(--bs-dark-rgb), 0.05);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
   overflow: hidden;
   padding: 1rem 1.05rem 1.05rem;
   position: relative;
@@ -102,7 +109,7 @@ body {
 }
 
 .career-card::after {
-  background: color-mix(in srgb, var(--bs-primary) 35%, var(--bs-border-color));
+  background: color-mix(in srgb, var(--site-accent) 35%, var(--site-line));
   content: "";
   height: 2px;
   left: 0;
@@ -112,8 +119,8 @@ body {
 }
 
 .career-card:hover {
-  border-color: color-mix(in srgb, var(--bs-primary) 26%, var(--bs-border-color));
-  box-shadow: 0 10px 22px rgba(var(--bs-dark-rgb), 0.1);
+  border-color: color-mix(in srgb, var(--site-accent) 26%, var(--site-line));
+  box-shadow: 0 10px 22px rgb(0 0 0 / 10%);
   transform: translateY(-2px);
 }
 
@@ -131,7 +138,7 @@ body {
 }
 
 .career-card__event {
-  border-top: 1px solid color-mix(in srgb, var(--bs-border-color) 86%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--site-line) 86%, transparent);
   padding-top: 0.74rem;
 }
 
@@ -141,7 +148,7 @@ body {
 }
 
 .career-card__title {
-  color: var(--bs-emphasis-color);
+  color: var(--site-ink);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.5;
@@ -152,8 +159,8 @@ body {
   margin-top: 0.3rem;
 }
 
-.career-card__description p {
-  margin-bottom: 0;
+.article-body .career-card__description p {
+  margin-block: 0;
 }
 
 .career-card__description a {

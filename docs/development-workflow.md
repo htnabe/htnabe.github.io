@@ -5,7 +5,7 @@
 - `npm run dev`: Start the locally installed Hugo server with watch mode.
 - `npm run build`: Run production build with the locally installed Hugo (`--minify --gc`).
 - `npm run algolia`: Rebuild content with the locally installed Hugo and upload Algolia search index.
-- `npm test`: Run all automated tests once with Vitest.
+- `npm test`: Run all automated tests once with Vitest (requires Hugo and Dart Sass).
 - `npm run test:watch`: Run Vitest in watch mode during development.
 - `npm run format`: Format repository files with Prettier.
 - `npm run linkcheck:md`: Check article links with lychee.
@@ -30,7 +30,9 @@ Older extended binaries remain usable if compatible with the theme.
 
 GitHub Actions installs the latest stable Hugo with `peaceiris/actions-hugo`
 before running the same npm build command. Run tests and a production build
-after upgrading Hugo to check theme compatibility.
+after upgrading Hugo to check theme compatibility. HikaeMe v3 generates Tailwind
+CSS from Hugo build stats. Install npm dev dependencies before building so Hugo
+can run the Tailwind CLI.
 
 Additional Hugo arguments can be passed normally, for example:
 `npm run dev -- --port 1413`.
@@ -50,26 +52,27 @@ follow the [Amazon Shortcode Image Repair](../.github/skills/amazon-shortcode-im
 
 ## Validation Notes
 
-- Run `npm test -- tests/postcss-config.test.mjs` after PostCSS configuration or
-  dependency changes to check production CSS purging and development behavior.
+- Run `npm test -- tests/theme-build.test.mjs` after theme or CSS changes to
+  check the rendered pages and generated Tailwind CSS.
 - Guardrails for edit scope and generated directories: `docs/agent-guardrails.md`.
 - If generated output appears stale, rerun `npm run dev` or `npm run build`.
-- Run `npm run update:theme` after theme-related changes.
+- Run `npm run update:theme` only when intentionally upgrading HikaeMe within
+  v3. To regenerate npm metadata for the currently pinned theme, run
+  `hugo mod npm pack` followed by `npm install`.
 
 ## Automated Tests and CI
 
 Tests under `tests/` run with Vitest in a Node environment:
 
-- `postcss-config.test.mjs`: production CSS purging, preservation of Hugo and
-  Bootstrap classes, and development autoprefixing.
+- `theme-build.test.mjs`: builds the site and checks the bilingual career
+  timeline, Amazon cards, generated CSS, and Algolia index files.
+- `tailwind-stats.test.mjs`: checks that the tracked Hugo build stats generate
+  the responsive Amazon card layout.
 
-`vitest.config.mjs` uses forked processes because the PostCSS suite changes the
-working directory. Keep tests that modify process-wide state sequential within
-their suite.
-
-The `Tests` workflow runs `npm test` on every branch push and pull request with
-Node.js 24. It does not deploy the site or upload search data. The Pages build also
-runs the complete suite before building, so failing tests prevent deployment.
+The `Tests` workflow runs the Node-only tests on every branch push and pull
+request with Node.js 24. It does not deploy the site or upload search data.
+The Pages build runs the complete suite after installing Hugo and Dart Sass,
+so failing tests prevent deployment.
 The existing PR `npm audit` workflow checks dependency vulnerabilities separately.
 
 ## GitHub Pages and Automation

@@ -7,9 +7,8 @@ This project is a Hugo-based blog with a Hugo module theme.
 - `README.md`: Repository overview and licenses
 - `AGENTS.md`: Agent-facing orientation and task/automation index
 - `config/_default/`: Main Hugo configuration split by key (for example `hugo.yaml`, `params.yaml`, `menus.yaml`)
-- `package.json`: Build/dev/update scripts and npm-managed Node dependencies
+- `package.json`: Build/dev/update scripts, npm-managed Node dependencies, and Prettier formatting rules
 - `go.mod`: Hugo module dependency definition
-- `.prettierrc`: Formatting rules
 
 ## Primary Source Directories
 
